@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr" id="main-html">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yassine Milano Barbershop - Où chaque coupe est un chef-d'œuvre</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+:root {
+    --primary-color: #d98a5b;
+    --bg-dark: #0a0a0a;
+    --bg-card: #141414;
+    --text-light: #ffffff;
+    --text-muted: #a0a0a0;
+    --font-main: 'Poppins', sans-serif;
+    --font-arabic: 'Cairo', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-main);
+    line-height: 1.6;
+    transition: background 0.3s;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+    font-family: var(--font-arabic);
+}
+
+/* Header & Nav */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 10, 10, 0.9);
+    z-index: 1000;
+}
+
+[dir="rtl"] header {
+    flex-direction: row-reverse;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+[dir="rtl"] nav ul {
+    flex-direction: row-reverse;
+}
+
+nav ul li {
+    margin: 0 20px;
+}
+
+nav ul li a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 14px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+[dir="rtl"] .nav-actions {
+    flex-direction: row-reverse;
+}
+
+.btn-appointment {
+    background: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.lang-switch {
+    background: transparent;
+    color: var(--text-light);
+    border: 1px solid var(--primary-color);
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('images/hero.jpg');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    color: var(--text-muted);
+}
+
+/* About Section */
+.about {
+    padding: 100px 50px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+[dir="rtl"] .about {
+    flex-direction: row-reverse;
+    text-align: right;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-image {
+    flex: 1;
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 15px;
+    border: 2px solid var(--primary-color);
+}
+
+.section-title {
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+/* Services Section */
+.services {
+    padding: 100px 50px;
+    background: var(--bg-card);
+    text-align: center;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.service-card {
+    background: var(--bg-dark);
+    padding: 30px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+[dir="rtl"] .service-card {
+    text-align: right;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+    border: 1px solid var(--primary-color);
+}
+
+.service-card i {
+    font-size: 40px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* Stats Section */
+.stats {
+    padding: 80px 50px;
+    display: flex;
+    justify-content: space-around;
+    background: var(--bg-dark);
+}
+
+[dir="rtl"] .stats {
+    flex-direction: row-reverse;
+}
+
+.stat-item h3 {
+    font-size: 40px;
+    color: var(--primary-color);
+}
+
+/* Testimonials */
+.testimonials {
+    padding: 100px 50px;
+    text-align: center;
+}
+
+.testimonial-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 50px;
+}
+
+[dir="rtl"] .testimonial-container {
+    flex-direction: row-reverse;
+}
+
+.testimonial-card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+}
+
+/* Contact Section */
+.contact {
+    padding: 100px 50px;
+    text-align: center;
+    background: var(--bg-dark);
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 50px 0;
+}
+
+[dir="rtl"] .contact-info {
+    flex-direction: row-reverse;
+}
+
+.contact-item {
+    text-align: center;
+}
+
+.contact-item i {
+    font-size: 40px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.contact-item h3 {
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.contact-item p {
+    color: var(--text-muted);
+}
+
+.contact-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    background: var(--bg-card);
+    color: var(--text-light);
+}
+
+.contact-form textarea {
+    grid-column: span 2;
+}
+
+[dir="rtl"] .contact-form input,
+[dir="rtl"] .contact-form textarea {
+    text-align: right;
+}
+
+/* Footer */
+footer {
+    padding: 50px;
+    background: #050505;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+}
+
+[dir="rtl"] footer {
+    text-align: right;
+}
+
+.footer-col h4 {
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .about {
+        flex-direction: column !important;
+    }
+    header {
+        padding: 20px;
+    }
+    nav {
+        display: none;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="logo">YASSINE MILANO</div>
+        <nav>
+            <ul>
+                <li><a href="#home" data-key="nav_home">Accueil</a></li>
+                <li><a href="#about" data-key="nav_about">À Propos</a></li>
+                <li><a href="#services" data-key="nav_services">Services</a></li>
+                <li><a href="#portfolio" data-key="nav_portfolio">Portfolio</a></li>
+                <li><a href="#contact" data-key="nav_contact">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="nav-actions">
+            <button class="lang-switch" id="lang-toggle">العربية</button>
+            <button class="btn-appointment" data-key="btn_appointment">Prendre RDV</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <p class="section-title" data-key="hero_subtitle">Barber Code</p>
+        <h1 data-key="hero_title">Où chaque coupe est un chef-d'œuvre</h1>
+        <p data-key="hero_desc">Expertise traditionnelle, style moderne.</p>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-content">
+            <p class="section-title" data-key="about_tag">À PROPOS DE NOUS</p>
+            <h2 data-key="about_title">Salon de coiffure professionnel</h2>
+            <p data-key="about_desc">Depuis des années, Yassine Milano Barbershop se consacre à l'art de la coiffure masculine, alliant techniques intemporelles et style moderne. Fondé sur des traditions familiales, notre salon est devenu une communauté où les coupes expertes et le service exceptionnel se rencontrent.</p>
+            
+            <div style="display: flex; gap: 30px; margin-top: 30px;" class="about-stats">
+                <div>
+                    <h3 style="color: var(--primary-color);">27+</h3>
+                    <p style="font-size: 12px; color: var(--text-muted);" data-key="stat_years">ANNÉES D'EXPÉRIENCE</p>
+                </div>
+                <div>
+                    <h3 style="color: var(--primary-color);">100%</h3>
+                    <p style="font-size: 12px; color: var(--text-muted);" data-key="stat_products">PRODUITS DE MARQUE</p>
+                </div>
+            </div>
+        </div>
+        <div class="about-image">
+            <img src="images/about.jpg"="Barber Shop">
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item">
+            <h3>25+</h3>
+            <p data-key="stat_barbers">Barbiers Pros</p>
+        </div>
+        <div class="stat-item">
+            <h3>500+</h3>
+            <p data-key="stat_stories">Histoires de Succès</p>
+        </div>
+        <div class="stat-item">
+            <h3>07+</h3>
+            <p data-key="stat_exp">Années d'Expérience</p>
+        </div>
+        <div class="stat-item">
+            <h3>1200+</h3>
+            <p data-key="stat_clients">Clients Heureux</p>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <p class="section-title" data-key="services_tag">NOS SERVICES</p>
+        <h2 data-key="services_title">Prestations de Qualité</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-cut"></i>
+                <h3 data-key="service1_title">Coupe de Cheveux</h3>
+                <p data-key="service1_desc">Coupes classiques et modernes adaptées à votre style.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-brush"></i>
+                <h3 data-key="service2_title">Taille de Barbe</h3>
+                <p data-key="service2_desc">Entretien et soin complet pour une barbe parfaite.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-hot-tub"></i>
+                <h3 data-key="service3_title">Rasage à l'ancienne</h3>
+                <p data-key="service3_desc">Rasage traditionnel à la serviette chaude.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-magic"></i>
+                <h3 data-key="service4_title">Soins du Visage</h3>
+                <p data-key="service4_desc">Nettoyage et revitalisation de la peau.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio/Gallery -->
+    <section class="portfolio" id="portfolio" style="padding: 100px 50px; text-align: center;">
+        <p class="section-title" data-key="portfolio_tag">PORTFOLIO</p>
+        <h2 data-key="portfolio_title">Nos Réalisations</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 50px;">
+            <img src="images/service1.jpg" alt="Gallery 1" style="width: 100%; border-radius: 10px;">
+            <img src="images/service2.jpg" alt="Gallery 2" style="width: 100%; border-radius: 10px;">
+            <img src="images/gallery1.jpg" alt="Gallery 3" style="width: 100%; border-radius: 10px;">
+            <img src="images/gallery2.jpg" alt="Gallery 4" style="width: 100%; border-radius: 10px;">
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <p class="section-title" data-key="testimonials_tag">TÉMOIGNAGES</p>
+        <h2 data-key="testimonials_title">Pourquoi nos clients nous choisissent</h2>
+        <div class="testimonial-container">
+            <div class="testimonial-card">
+                <p data-key="testimonial1_text">"Meilleure coupe que j'ai eue depuis des années. L'ambiance est top et le service est impeccable."</p>
+                <h4 style="margin-top: 20px; color: var(--primary-color);">Gustavo Ekstrom</h4>
+            </div>
+            <div class="testimonial-card">
+                <p data-key="testimonial2_text">"Un souci du détail incroyable. On sent que ce sont de vrais passionnés. Je recommande vivement !"</p>
+                <h4 style="margin-top: 20px; color: var(--primary-color);">Samavi Dulli</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <p class="section-title" data-key="contact_tag">NOUS CONTACTER</p>
+        <h2 data-key="contact_title">Prenez Rendez-vous</h2>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <h3 data-key="contact_location">Localisation</h3>
+                <p><a href="https://maps.app.goo.gl/KJxEhNeusQbERq3b8" target="_blank" style="color: var(--primary-color); text-decoration: none;">Voir sur Google Maps</a></p>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <h3 data-key="contact_phone">Téléphone</h3>
+                <p><a href="tel:+212607141436" style="color: var(--primary-color); text-decoration: none;">+212 607-141436</a></p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-col">
+            <div class="logo">YASSINE MILANO</div>
+            <p style="color: var(--text-muted); margin-top: 20px;" data-key="footer_desc">Le salon où le style rencontre la tradition. Votre satisfaction est notre priorité.</p>
+        </div>
+        <div class="footer-col">
+            <h4 data-key="footer_company">Entreprise</h4>
+            <ul>
+                <li data-key="nav_about">À Propos</li>
+                <li data-key="nav_services">Services</li>
+                <li data-key="nav_portfolio">Portfolio</li>
+                <li data-key="nav_contact">Contact</li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4 data-key="footer_hours">Horaires</h4>
+            <ul>
+                <li>7j / 7j : 10:00 - 14:00 / 16:00 - 23:00 </li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
